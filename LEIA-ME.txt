@@ -69,3 +69,40 @@ V24 (24.0, versionCode 24) — 28/12 noite
   parado, EDIAG oficial fechado -> Conectar -> esperar busca ->
   acelerar devagar parado -> Salvar log e mandar o TXT/foto.
   NAO afirmo que o ponteiro mexe antes desse teste.
+
+V24.1 (24.1, versionCode 25) — 28/12 noite
+- Pedido do Andre: adicionar a comunicacao do obd-scanner
+  (github.com/manoelpiovesan/obd-scanner) na V24. O repo e Flutter +
+  Bluetooth classico SPP/RFCOMM e NAO tem arquivo de licenca: nenhum
+  codigo copiado, so o conceito publico da sequencia ELM, reescrito
+  em Java no nosso canal existente.
+- Novo caminho SPP classico (Mais > Bluetooth classico SPP):
+  pareado chamado exatamente OBDII tem prioridade maxima (depois
+  serial/Ediag/Kingbolen/OBD/ELM), cancela busca antes de conectar,
+  RFCOMM seguro com fallback inseguro p/ clone, e inicializacao
+  ATZ (espera 1s) -> ATE0/ATL0/ATS0/ATH0/ATSP0/ATAT1 -> 0100.
+  So declara leitura com quadro real 4100 + sensor 41xx
+  (010C/010D/0105/010F/0104/0111/012F/ATRV). Sem 4100, cai nas
+  sondas existentes auto/local/KWP Renault sem inventar numero.
+  BLE do Kingbolen Ediag Elite nao foi mexido.
+- LiteDash verificado (github.com/IrvingGuerra/litedash, GPL-3.0,
+  launcher de multimidia): nenhum codigo copiado. Aproveitados os
+  conceitos: saude do carro em palavras simples em Sensores
+  (motor quente >=105C, bateria nao carregando <13V com motor
+  ligado, tanque <=15%, MIL acesa — so com leitura real fresca) e
+  atualizador verificando SHA-256 do APK contra o JSON antes de
+  instalar (hash errado = download recusado).
+- CarHackingTools verificado (github.com/jgamblin/CarHackingTools,
+  MIT, arquivado, instalador Ubuntu de ferramentas CAN): nada de
+  injecao CAN/atuador. Aproveitados os conceitos seguros: dump dos
+  PIDs respondendo agora em Sensores (estilo obd_info.py) e
+  autoteste simulador ao abrir (estilo ICSim: decodifica quadros
+  sinteticos em instancia separada, resultado no log, nunca vira
+  leitura real no painel).
+- Versao 24.1/versionCode 25 (nao 24/24) pra o botao Atualizar
+  entregar por cima da V24 ja instalada. Mesma assinatura.
+- Teste fisico no Clio PENDENTE: Atualizar -> 24.1 -> Mais >
+  Bluetooth classico SPP com adaptador classico pareado (OBDII),
+  ou Conectar BLE p/ Kingbolen -> carro ligado parado, EDIAG
+  oficial fechado -> esperar -> Salvar log e mandar TXT/foto.
+  NAO afirmo que o ponteiro mexe antes desse teste.
