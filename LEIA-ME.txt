@@ -1,11 +1,11 @@
-CLUSTER UNIVERSAL 17 • Renault Clio Sedan 2002
+CLUSTER UNIVERSAL 18 • Renault Clio Sedan 2002
 
-Instale por cima da v16 pelo botão Atualizar ou pelo APK da raiz, assinado com o mesmo certificado.
+Instale por cima da v17 pelo botão Atualizar ou pelo APK da raiz, assinado com o mesmo certificado.
 Feche o Ediag antes de conectar. Faça o teste com o carro parado. No Android 11, deixe Bluetooth e localização ligados e autorize a localização para a busca Bluetooth.
 
 1. Toque em Conectar. Aguarde a tentativa automática e, se necessário, a sessão Renault.
 2. Confira Bluetooth, Kingbolen e ECU. A ECU pode responder recusando uma consulta. Só valores interpretados aparecem nos mostradores. Traço indica ausência de leitura recente.
 3. Arraste o Clio para girar. Sensores exibe as últimas medições no momento da consulta. Em Mais ficam o computador de bordo, a ECU, o Bluetooth clássico e o painel anterior. Use Voltar para sair do painel anterior.
-4. Se faltarem dados, abra Log completo, toque em Recarregar e depois Copiar. Revise antes de compartilhar em privado, pois o texto pode conter identificadores. Não publique o log com dados pessoais.
+4. Toque em Salvar log e escolha Downloads. Para enviar o TXT diretamente pelo Android, abra Log e toque em Compartilhar. A prévia inclui as últimas 600 consultas. A exportação inclui os eventos e consultas desde a abertura, inclusive após reconexões. Salve antes de fechar o app. O arquivo pode conter identificadores do carro e do adaptador. Compartilhe em privado.
 
 Tensão OBD usa ATRV. Tensão ECU usa 0142. Consumo direto depende de 015E. A conta em km/L precisa de velocidade e vazão positivas. A luz da injeção depende de 0101. A v17 não interpreta farol, setas, portas e cinto sem o mapeamento da carroceria. Não substitui os instrumentos originais. Testes de software realizados com quadros sintéticos. Ainda falta validação no veículo.
