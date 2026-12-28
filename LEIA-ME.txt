@@ -1,9 +1,11 @@
-CLUSTER UNIVERSAL 21 • Clio Sedan 2002
+CLUSTER UNIVERSAL 22 • Clio Sedan 2002
 
-Instale por cima da v20 com Atualizar. Feche o aplicativo Ediag e toque em Conectar uma vez. Com o veículo parado, verifique se aparece Motor em rotação. Em caso de falha, Salvar log exporta o TXT. Compartilhe em privado, pois ele pode conter identificadores.
+Instale por cima da v21 com Atualizar. Feche o aplicativo Ediag e toque em Conectar uma vez. Com o veículo parado, verifique se aparece Motor em rotação. Em caso de falha, Salvar log exporta o TXT. Compartilhe em privado, pois ele pode conter identificadores.
 
 A tela mostra Resposta em âmbar quando houve contato sem sensores válidos. ECU lendo em verde significa que algum sensor foi lido. O conta-giros requer uma amostra recente de RPM. O traço indica ausência de dados. A tensão OBD é medida pelo adaptador e não comprova comunicação com a injeção.
 
 A busca automática agora confere a origem de uma recusa mesmo quando ela aparece só na última consulta. O app verifica o protocolo antes de reconfigurar o adaptador. Um endereço confirmado não determina o modelo ou o mapa da ECU. A tela Sensores e o relatório registram informações para diagnóstico. A leitura dos sinais de carroceria ainda não foi validada. Use o painel original do veículo como referência.
 
 Em Painéis há seis modelos. Clio 2002 posiciona o conta-giros à esquerda e a velocidade à direita.
+
+Na versão 22, Sensores atualiza os valores enquanto a tela estiver aberta. O relatório inclui a posição da borboleta. Se a busca normal falhar, aguarde a tentativa OBD local com cabeçalhos e as tentativas KWP antes de salvar o log. A leitura específica da injeção Renault continua em investigação.
