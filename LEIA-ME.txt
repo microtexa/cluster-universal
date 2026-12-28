@@ -43,3 +43,29 @@ LEIA-ME.txt JUNTOS na raiz do repo; ai o Atualizar entrega a v15.
 V16 28/12: LOG v15 = ECU viva, modo 01 recusado (7F0111). Varredura 21xx + poll + byte que muda no LOG. Teste: Atualizar, BLE carro ligado, esperar scan, acelerar devagar parado, foto LOG inteiro.
 
 V23 (23.0, versionCode 23): fila serial limitada, timeout adaptativo, latencia e classificacao de erro no LOG. Base real v16 (estrutura v22 citada na ordem nao existia no projeto). Teste fisico no Clio pendente.
+
+V24 (24.0, versionCode 24) — 28/12 noite
+- ERRO DA V23 CORRIGIDO: ela tinha voltado pro layout antigo (v16) e
+  apagado os 6 paineis modernos que o ChatGPT criou nas v17-v22 no
+  GitHub (pasta v22/pilot: Pilot.java + ElmChannel + LiveLink +
+  LocalObd + Telemetry + Journal). A V24 restaura tudo: Classico,
+  Horizonte, Esportivo, Heritage, Prisma e Clio 2002 branco, abertura
+  Drive animada, Clio 360 arrastando, botoes Conectar/Parar/Paineis/
+  Sensores/Salvar log/Log/Mais/Atualizar, painel anterior em Mais.
+- Comunicacao real (sem inventar): um comando por vez esperando o
+  prompt >, resposta atrasada descartada, origem KWP fixa com checksum
+  (so aceita quadro do modulo que respondeu), mapas 0100/0120/0140
+  antes dos sensores, leitura expira em 10s (numero velho nao fica),
+  ATRV e tensao do adaptador (nao e sensor da ECU).
+- Novo na V24: "Tip: Diag mode" sem prompt nao trava mais o canal;
+  ATZ/ATWS pra acordar o ELM e troca de canal GATT se persistir.
+- Repos pesquisados (muki01, erdemerciyas, ReDrive, obd2-dash,
+  obd-kotlin, CarScanApp, smart-obd, AndrOBD, BorbaCarLabs,
+  ELM327SimAndroid): todos OBD generico modo 01 de carro moderno;
+  nenhum resolve Clio 2001/2002 que recusa modo 01 (7F 01 11).
+  Aproveitado: prompt/origem/expiracao/teste sintetico. Nenhum codigo
+  copiado deles (licencas GPL/MIT/sem licenca variadas).
+- Teste fisico no Clio PENDENTE: Atualizar -> V24 -> carro ligado
+  parado, EDIAG oficial fechado -> Conectar -> esperar busca ->
+  acelerar devagar parado -> Salvar log e mandar o TXT/foto.
+  NAO afirmo que o ponteiro mexe antes desse teste.
