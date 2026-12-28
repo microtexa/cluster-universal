@@ -34,7 +34,7 @@ public final class Pilot extends MainActivity {
   }
   return sessionAlive(gen)&&super.sondaKwp(gen);
  }
- @Override void startSoundEngine(){}
+
  @Override void clearTelemetry(){super.clearTelemetry();if(data!=null)data.reset();nextVolt=0;}
  @Override String sendAndWaitInner(String q,int timeout,int gen){
   String result=super.sendAndWaitInner(q,timeout,gen);
@@ -54,7 +54,7 @@ public final class Pilot extends MainActivity {
   LinearLayout box=new LinearLayout(this);box.setOrientation(1);box.setBackgroundColor(BG);box.setPadding(dp(8),dp(3),dp(8),dp(5));return box;
  }
  Button action(LinearLayout row,String label,boolean primary,View.OnClickListener listener){
-  Button b=new Button(this);b.setAllCaps(false);b.setText(label);b.setTextSize(14);b.setSingleLine();b.setTypeface(Typeface.create("sans-serif-medium",0));
+  Button b=new Button(this);b.setAllCaps(false);b.setText(label);b.setTextSize(13);b.setMinWidth(0);b.setMinimumWidth(0);b.setTextScaleX(.96f);b.setSingleLine();b.setTypeface(Typeface.create("sans-serif-medium",0));
   b.setPadding(0,0,0,0);b.setTextColor(primary?BG:WHITE);b.setOnClickListener(listener);
   GradientDrawable g=new GradientDrawable();g.setCornerRadius(dp(12));g.setColor(primary?MINT:CARD);
   b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x55ffffff),g,null));
@@ -62,19 +62,35 @@ public final class Pilot extends MainActivity {
  }
  @Override protected void onCreate(Bundle b){
   super.onCreate(b);
-  LinearLayout layout=column();
+  ViewGroup host=findViewById(android.R.id.content);
+  legacy=host.getChildAt(0);
+  LinearLayout layout=column();modern=layout;
   layout.addView(new Board(),new LinearLayout.LayoutParams(-1,0,1));
   LinearLayout bar=new LinearLayout(this);layout.addView(bar,-1,dp(48));
-  action(bar,"Conectar BLE",true,v->{data.newLog();btnBle.performClick();});
-  action(bar,"Desconectar",false,v->btnStop.performClick());
+  action(bar,"Conectar",true,v->{data.newLog();btnBle.performClick();});
+  action(bar,"Parar",false,v->btnStop.performClick());
   action(bar,"Sensores",false,v->details());
   action(bar,"Log completo",false,v->logPage());
-  action(bar,"Atualizar ↗",false,v->checkUpdate());
+  action(bar,"Mais",false,v->more());
+  action(bar,"Atualizar",false,v->checkUpdate());
   setContentView(layout);
  }
- @Override void checkUpdate(){
-  try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://github.com/microtexa/cluster-universal/tree/main/piloto17")));}
-  catch(Exception e){Toast.makeText(this,"Abra o GitHub pelo navegador",Toast.LENGTH_LONG).show();}
+ View legacy,modern;
+ boolean classic;
+ void more(){
+  new AlertDialog.Builder(this).setTitle("Cluster Universal 17").setItems(new String[]{"Computador de bordo","Diagnóstico da ECU","Bluetooth clássico (SPP)","Painel anterior e ajustes","Cancelar"},(dlg,i)->{
+   if(i==0)btnTrip.performClick();
+   if(i==1)btnEcu.performClick();
+   if(i==2)btnSpp.performClick();
+   if(i==3){
+    classic=true;setContentView(legacy);
+    Toast.makeText(this,"Use Voltar para retornar ao painel 17",Toast.LENGTH_LONG).show();
+   }
+  }).show();
+ }
+ @Override public void onBackPressed(){
+  if(classic){classic=false;if(demo)stopAll();setContentView(modern);}
+  else super.onBackPressed();
  }
  static String f(double v,int digits){
   return Double.isNaN(v)?"—":String.format(Locale.forLanguageTag("pt-BR"),"%."+digits+"f",v);
@@ -108,7 +124,7 @@ public final class Pilot extends MainActivity {
   Typeface bold=Typeface.create("sans-serif-medium",0),normal=Typeface.create("sans-serif",0);
   Board(){
    super(Pilot.this);
-   String[] names={"frente","tresquartos","lateral","135","traseira","225","270","45"};
+   String[] names={"frente","45","lateral","135","traseira","225","270","tresquartos"};
    for(int i=0;i<8;i++)try(InputStream file=getAssets().open("clio_"+names[i]+".png")){car[i]=BitmapFactory.decodeStream(file);}catch(IOException e){}
    setContentDescription("Clio 360 graus. Arraste para girar.");
   }
@@ -147,7 +163,7 @@ public final class Pilot extends MainActivity {
      p.setColor(WHITE);c.drawBitmap(b,null,new RectF(600-w,163-h,600+w,163+h),p);}
     text(c,"360°    •    Arraste para girar",600,282,21,MUTE,470);
     double light=data.get(1,n);
-    String state=light>=128?"Injeção acesa  •  "+mil(n):data.read>0&&n-data.read<10000?"Sensores em leitura":ecu&&n-data.raw<10000&&data.raw>0?"Renault 21xx   /   "+data.frames.size()+" quadros sem conversão":ecu&&!data.reason.isEmpty()?data.reason:adapter?"Adaptador ativo   /   aguardando ECU":transportReady?"Bluetooth ativo   /   aguardando adaptador":bleConnecting?"Buscando Kingbolen…":"Sem leitura   /   toque em Conectar BLE";
+    String state=light>=128?"Injeção  •  "+mil(n):data.read>0&&n-data.read<10000?"Sensores em leitura":ecu&&n-data.raw<10000&&data.raw>0?"Renault 21xx   /   "+data.frames.size()+" quadros sem conversão":ecu&&!data.reason.isEmpty()?data.reason:adapter?"Adaptador ativo   /   aguardando ECU":transportReady?"Bluetooth ativo   /   aguardando adaptador":bleConnecting?"Buscando Kingbolen…":"Sem leitura   /   toque em Conectar";
     text(c,state,600,323,25,light>=128?GOLD:ecu&&n-data.read<10000&&data.read>0?MINT:GOLD,554);
     double volt=data.get(256,n);boolean obd=!Double.isNaN(volt);
     String[] labels={obd?"TENSÃO OBD":"TENSÃO ECU","LÍQUIDO DE ARREF.","TANQUE","CONSUMO","CARGA"};
@@ -158,8 +174,10 @@ public final class Pilot extends MainActivity {
      text(c,labels[i],x,380,18,MUTE,210);text(c,f(data.get(ids[i],n),i==0||i==3?1:0)+units[i],x,428,39,WHITE,204);
     }
     String msg=status.getText().toString().replace('\n',' ');
+    if(msg.contains("VIVA")||msg.contains("lendo de verdade")||msg.contains("lendo sensores")||msg.contains("acelera")||msg.contains("vivo mudando"))
+     msg=ecu?"Log completo mostra as respostas da central.  —  indica ausência de dados.":"Aguardando nova resposta da central…";
     if(msg.length()>88)msg=msg.substring(0,85)+"…";
-    text(c,running||bleConnecting||transportReady||msg.contains("⚠")?msg:"Log completo registra as respostas.  —  indica ausência de dados.",600,479,20,MUTE,1170);
+    text(c,msg.contains("DEMO")&&!running&&!bleConnecting&&!transportReady?"Log completo registra as respostas.  —  indica ausência de dados.":msg,600,479,20,MUTE,1170);
    }
    c.restore();postInvalidateDelayed(160);
   }

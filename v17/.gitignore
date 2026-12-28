@@ -4,3 +4,5 @@ sdk/
 assets/
 *.dex
 *.p12
+base.apk
+Cluster-Universal.apk

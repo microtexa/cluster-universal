@@ -1,6 +1,6 @@
 set -e
-echo "1bf271db648e94ecbbcff5a0e47cac89e0528bad6b1e6d9d7420295adcd8118a  ../Cluster-Universal.apk" | sha256sum -c -
-unzip -oq ../Cluster-Universal.apk classes.dex "assets/*"
+echo "1bf271db648e94ecbbcff5a0e47cac89e0528bad6b1e6d9d7420295adcd8118a  base.apk" | sha256sum -c -
+unzip -oq base.apk classes.dex "assets/*"
 rm -rf out
 mkdir -p out/dex
 java -jar sdk/ecj.jar -8 -proc:none -cp sdk/android.jar -d out stub/MainActivity.java pilot/*.java
@@ -11,4 +11,4 @@ cp out/dex/classes.dex out/classes2.dex
 zip -qj out/base.apk classes.dex out/classes2.dex
 java -jar sdk/ecj.jar -8 -proc:none -cp out:sdk/sign.jar -d out tests/Check.java SignPilot.java
 java -ea -cp out br.microtexa.cluster.Check
-PILOT_PASS=$(cat private/pass) java -cp out:sdk/sign.jar SignPilot
+CLUSTER_PASS=$(cat private/store) CLUSTER_ALIAS=$(cat private/alias) CLUSTER_KEY_PASS=$(cat private/key) java -cp out:sdk/sign.jar SignPilot

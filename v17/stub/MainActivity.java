@@ -1,10 +1,10 @@
 package br.microtexa.cluster;
 import android.widget.*;
 public class MainActivity extends android.app.Activity {
- volatile boolean transportReady,running,bleConnecting,diagBusy;
+ volatile boolean transportReady,demo,running,bleConnecting,diagBusy;
  volatile int sessionGen;
  TextView status,logV;
- Button btnBle,btnStop,btnSpp;
+ Button btnBle,btnStop,btnSpp,btnTrip,btnEcu;
  boolean sondaKwp(int gen){return false;}
  String sendAndWait(String q,int timeout,int gen){return null;}
  boolean sondaOk(String s){return false;}

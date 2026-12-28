@@ -1,43 +1,11 @@
-CLUSTER UNIVERSAL v15 — BUS INIT CORRIGIDO (instala por cima da v14)
+CLUSTER UNIVERSAL 17 • Renault Clio Sedan 2002
 
-O QUE ESTAVA ERRADO (foto 15:20: BUS INIT: ...ERROR, ponteiro parado)
-- A sonda antiga travava no ULTIMO protocolo testado (ISO 9141) mesmo
-  ele tendo falhado, e declarava "conectado/lendo" sem a ECU mandar
-  nenhum dado. Painel fake: erro meu.
-- Tempo de espera de 1,2s cortava o init lento do Clio no meio; a
-  resposta atrasada caia no comando seguinte e dessincronizava tudo.
-- Timing adaptativo agressivo (ATAT2) derruba KWP lento.
+Instale por cima da v16 pelo botão Atualizar ou pelo APK da raiz, assinado com o mesmo certificado.
+Feche o Ediag antes de conectar. Faça o teste com o carro parado. No Android 11, deixe Bluetooth e localização ligados e autorize a localização para a busca Bluetooth.
 
-O QUE A v15 FAZ
-- Tentativas na ordem do Clio 2001/2002 (Sirius, linha K), logando tudo:
-  1) Renault endereco fisico 7A, init LENTO 5 baud, header 817AF1,
-     wakeup tester-present, sessao 10A0 + identificacao 2180, PID 010C;
-  2) mesmo com ATKW0 (sem checagem de keyword);
-  3) generico endereco 33 lento, header C233F1;
-  4) Renault 7A rapido; 5) generico 33 rapido;
-  6) ISO 9141 lento header 686AF1; 7) automatico ATSP0 com 16s.
-- Config certa p/ KWP: ATAT0, ATSTFF, ATIB10 (10400), ATSW96.
-- SO declara "ECU lendo de verdade" quando chega PID real (41xx).
-  Sem dado: status honesto dizendo qual tentativa esta rodando.
-- Caminho que leu fica TRAVADO: reconexao reaplica so ele.
-- Poll com 3s + drenagem de resposta atrasada; se a ECU parar 3x,
-  reinicia o BUS INIT sozinho pelo caminho travado.
-- Se a ECU Renault responder sessao mas nao mandar rotacao generica
-  (010C), avisa na tela e segue pedindo + tester present, sem
-  inventar numero. Foto do LOG decide o proximo passo.
+1. Toque em Conectar. Aguarde a tentativa automática e, se necessário, a sessão Renault.
+2. Confira Bluetooth, Kingbolen e ECU. A ECU pode responder recusando uma consulta. Só valores interpretados aparecem nos mostradores. Traço indica ausência de leitura recente.
+3. Arraste o Clio para girar. Sensores exibe as últimas medições no momento da consulta. Em Mais ficam o computador de bordo, a ECU, o Bluetooth clássico e o painel anterior. Use Voltar para sair do painel anterior.
+4. Se faltarem dados, abra Log completo, toque em Recarregar e depois Copiar. Revise antes de compartilhar em privado, pois o texto pode conter identificadores. Não publique o log com dados pessoais.
 
-TESTE
-1) Atualizar -> v15. Carro ligado, parado, app EDIAG oficial FECHADO.
-2) Toca BLE. Status mostra as tentativas; quando ler, ponteiro de
-   rotacao mexe junto com o motor.
-3) Se nao ler: LOG -> foto da tela INTEIRA (sequencia V15 TENTATIVA).
-
-MANTIDO
-- Carro funcional farol/pisca/porta/cinto + som (v14), foto Clio
-  redondo 8 vistas, logo Renault, segundo plano, bordo, ECU visual
-  KM painel x ECU, apagar erros com dupla confirmacao.
-- Serial 9T8P20548083, Atualizar pelo GitHub mesma chave.
-Publicacao: subir Cluster-Universal.apk + cluster-version.json +
-LEIA-ME.txt JUNTOS na raiz do repo; ai o Atualizar entrega a v15.
-
-V16 28/12: LOG v15 = ECU viva, modo 01 recusado (7F0111). Varredura 21xx + poll + byte que muda no LOG. Teste: Atualizar, BLE carro ligado, esperar scan, acelerar devagar parado, foto LOG inteiro.
+Tensão OBD usa ATRV. Tensão ECU usa 0142. Consumo direto depende de 015E. A conta em km/L precisa de velocidade e vazão positivas. A luz da injeção depende de 0101. A v17 não interpreta farol, setas, portas e cinto sem o mapeamento da carroceria. Não substitui os instrumentos originais. Testes de software realizados com quadros sintéticos. Ainda falta validação no veículo.
