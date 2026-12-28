@@ -1,0 +1,6 @@
+private/
+out/
+sdk/
+assets/
+*.dex
+*.p12

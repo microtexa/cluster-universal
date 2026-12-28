@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.microtexa.cluster.piloto" android:versionCode="17" android:versionName="17.0-piloto">
+<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
+<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30"/>
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<application android:label="Cluster 17 • Piloto" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+<activity android:name="br.microtexa.cluster.Pilot" android:screenOrientation="landscape" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity>
+<activity-alias android:name="br.microtexa.cluster.MainActivity" android:targetActivity="br.microtexa.cluster.Pilot" android:exported="false"/>
+<service android:name="br.microtexa.cluster.MainActivity$BleKeepService" android:foregroundServiceType="connectedDevice" android:exported="false"/>
+</application></manifest>
