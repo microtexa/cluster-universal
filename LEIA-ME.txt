@@ -39,3 +39,5 @@ MANTIDO
 - Serial 9T8P20548083, Atualizar pelo GitHub mesma chave.
 Publicacao: subir Cluster-Universal.apk + cluster-version.json +
 LEIA-ME.txt JUNTOS na raiz do repo; ai o Atualizar entrega a v15.
+
+V16 28/12: LOG v15 = ECU viva, modo 01 recusado (7F0111). Varredura 21xx + poll + byte que muda no LOG. Teste: Atualizar, BLE carro ligado, esperar scan, acelerar devagar parado, foto LOG inteiro.
