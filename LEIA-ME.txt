@@ -1,6 +1,6 @@
-CLUSTER UNIVERSAL 19 • Renault Clio Sedan 2002
+CLUSTER UNIVERSAL 20 • Renault Clio Sedan 2002
 
-Instale por cima da v18 pelo botão Atualizar ou pelo APK da raiz, assinado com o mesmo certificado.
+Instale por cima da v19 pelo botão Atualizar ou pelo APK da raiz, assinado com o mesmo certificado.
 Feche o Ediag antes de conectar. Faça o teste com o carro parado. No Android 11, deixe Bluetooth e localização ligados e autorize a localização para a busca Bluetooth.
 
 1. Toque em Conectar. Aguarde as tentativas Renault e, se necessário, o OBD automático. Se o sinal > nunca chegar, toque em Parar e reconecte.
@@ -8,6 +8,10 @@ Feche o Ediag antes de conectar. Faça o teste com o carro parado. No Android 11
 3. Arraste o Clio para girar. Sensores exibe as últimas medições no momento da consulta. Em Mais ficam o computador de bordo, a ECU, o Bluetooth clássico e o painel anterior. Use Voltar para sair do painel anterior.
 4. Toque em Salvar log e escolha Downloads. Para enviar o TXT diretamente pelo Android, abra Log e toque em Compartilhar. A prévia inclui as últimas 600 consultas. A exportação inclui os eventos e consultas desde a abertura, inclusive após reconexões. Salve antes de fechar o app. O arquivo pode conter identificadores do carro e do adaptador. Compartilhe em privado.
 
-Tensão OBD usa ATRV. Tensão ECU usa 0142. Consumo direto depende de 015E. A conta em km/L precisa de velocidade e vazão positivas. A luz da injeção depende de 0101. A v19 não interpreta farol, setas, portas e cinto sem o mapeamento da carroceria. Não substitui os instrumentos originais. Testes de software realizados com quadros sintéticos. Ainda falta validação no veículo.
+Tensão OBD usa ATRV. Tensão ECU usa 0142. Consumo direto depende de 015E. A conta em km/L precisa de velocidade e vazão positivas. A luz da injeção depende de 0101. A v20 não interpreta farol, setas, portas e cinto sem o mapeamento da carroceria. Não substitui os instrumentos originais. Testes de software realizados com quadros sintéticos. Ainda falta validação no veículo.
 
-A v19 aguarda o caractere > do ELM antes de iniciar outra consulta. O TXT registra a duração e o resultado de cada comando. Se não houver resposta completa, a fila fica suspensa até a chegada do terminador ou uma nova conexão. A tela Sensores mostra a identificação mais recente e a última resposta negativa. A confirmação do endereço 7A depende de duas leituras 2180 compatíveis, uma delas com cabeçalho. Isso não identifica sozinho o modelo exato da central.
+A v20 aguarda o caractere > do ELM antes de iniciar outra consulta. O TXT registra a duração e o resultado de cada comando. Se não houver resposta completa, a fila fica suspensa até a chegada do terminador ou uma nova conexão. A tela Sensores mostra a identificação mais recente e a última resposta negativa. A confirmação do endereço 7A depende de duas leituras 2180 compatíveis, uma delas com cabeçalho. Isso não identifica sozinho o modelo exato da central.
+
+Em Painéis escolha Clássico, Horizonte, Esportivo, Heritage ou Prisma. O modelo fica salvo no aparelho. Todos usam o mesmo Clio em oito vistas. A animação de abertura do Microtexa Drive 25 pode ser pulada e requer Android 9 ou posterior com animações ativadas.
+
+A v20 tenta abrir a sessão KWP com 10C0 e mantém a alternativa 10A0. Se a identificação não for confirmada após a inicialização, testa os serviços de leitura de RPM (010C) e velocidade (010D) separadamente. O mesmo teste ocorre depois da consulta 0100 no modo automático. Sem resposta válida, o indicador mostra um traço. A origem do módulo continua em investigação.

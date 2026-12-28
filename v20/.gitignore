@@ -1,0 +1,10 @@
+private/
+out/
+sdk/
+assets/
+*.dex
+*.p12
+base.apk
+Cluster-Universal.apk
+Cluster-Universal-19.apk
+Cluster-Universal-20.apk
