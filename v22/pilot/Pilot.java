@@ -190,7 +190,7 @@ public final class Pilot extends MainActivity {
   if(!port.alive(gen)||channel.blocked(gen))return false;
   setStatus("OBD local • identificando sensores");
   sendAndWait("ATD",3500,gen);
-  if(!setup(gen,"ATE1","ATL0","ATS0","ATH1","ATAT1","ATSTFF","ATSP0"))return false;
+  if(!setup(gen,"ATE0","ATL0","ATS0","ATH1","ATAT1","ATSTFF","ATSP0"))return false;
   LocalObd session=new LocalObd();
   local=session;
   boolean success=false;
