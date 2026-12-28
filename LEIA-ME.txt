@@ -1,46 +1,43 @@
-CLUSTER UNIVERSAL v12 — SEGUNDO PLANO + COMPUTADOR DE BORDO + ECU (instala por cima da v11)
+CLUSTER UNIVERSAL v13 — SONDA KWP + FOTO NOVA + LOGO RENAULT (instala por cima da v12)
 
-1) NAO DESCONECTA AO SAIR DO APP
-- Ao tocar BLE/SPP, liga um servico em primeiro plano com notificacao fixa
-  "Cluster Universal conectado ao carro" + wake lock. Pode trocar de app,
-  apagar a tela ou abrir a camera: a conexao com o Ediag continua e o
-  computador de bordo segue contando. Tocar na notificacao volta pro painel.
-- Na primeira conexao ele pede deixar a bateria "sem restricoes" (Xiaomi/MIUI
-  mata app em segundo plano). Permita notificacoes quando o Android pedir.
-- Se o BLE cair, reconecta sozinho por ate 20 tentativas (antes eram 6).
-- PARAR manual desconecta de proposito. Forcar parada nas Configuracoes
-  tambem mata tudo (regra do Android, nenhum app evita).
+O QUE MUDOU
+- FOTO NOVA do carro: Clio Sedan redondo 2001/2002 (folha que o Andre
+  mandou), 8 vistas de 45 em 45 graus girando 360 + vista de cima,
+  fundo transparente. Placa borrada nas fotos (repo e publico).
+- LOGO RENAULT original: losango cromado desenhado bonito na abertura
+  e no painel, no lugar do circulo amarelo antigo.
+- Quando o Kingbolen Ediag responde "Tip: Diag mode" (conecta mas nao le
+  sensor, mesmo com o carro ligado), agora ele NAO fica so esperando:
+  roda sozinho a SONDA KWP, so leitura, nesta ordem:
+  1) forca protocolo KWP no ELM: ATSP5 (init rapido), ATSP4 (5 baud),
+     ATSP3 (ISO 9141), confirmando com 0100/010C;
+  2) init explicito ATIIA33/ATIIA7A + ATFI (rapido) e ATSI (lento);
+  3) quadros KWP2000 de leitura em ASCII: StartCommunication 81
+     (funcional 33 e injecao Renault 7A), PID com cabecalho KWP,
+     identificacao 2180, tester present 3E00;
+  4) os mesmos quadros em BINARIO cru.
+- Se um canal Bluetooth (GATT) nao responder sensor, ele troca sozinho
+  pro proximo canal escrita/notify do Ediag (ate 8) e sonda de novo.
+  O canal certo pode nao ser o primeiro.
+- Se algum quadro responder sensor (41xx/C1/6180), ele trava aquele
+  caminho e o painel passa a ler rotação/velocidade por ele.
+- Botao novo: ECU -> Sonda KWP (roda na mao quando quiser).
+- LOG completo: cada comando, resposta e hex cru, sem apagar o comeco.
+  Se nao ler, toca LOG e manda foto da tela inteira: e ela que mostra
+  qual instrucao o Ediag aceita.
+- Nada de apagar erro/atuacao na sonda: so leitura.
 
-2) COMPUTADOR DE BORDO COMPLETO (botao Bordo no topo + resumo no painel)
-- Viagem salva no celular (nao perde ao fechar): km, tempo andando/parado,
-  velocidade media (andando e geral), maxima, combustivel gasto, consumo
-  medio L/100 km e km/L, consumo agora, autonomia estimada, nivel/litros
-  do tanque, custo se informar preco, agua/bateria/carga/tempo de motor.
-- So conta com dado REAL e fresco do carro (velocidade OBD). DEMO nao conta,
-  Diag mode nao conta, numero velho nao conta.
-- Consumo: PID 015E direto; se o carro nao mandar, estima pelo ar do motor
-  (MAF 0110) e avisa "(estimado)". Sem nenhum dos dois = "sem dado".
-- Tanque/preco configuraveis (padrao 50 L — confira o do seu carro).
-  Zerar viagem com confirmacao.
+TESTE
+1) Atualizar -> v13. Carro ligado, parado. Fecha o app EDIAG oficial.
+2) Toca BLE e espera: status mostra "Sonda KWP tentando instrucao".
+3) Se ler: ponteiros mexem. Se nao ler: LOG -> foto da tela inteira.
 
-3) ECU VISUAL (botao ECU embaixo)
-- Extrair ECU: protocolo, tensao, VIN/chassi, calibracao, CVN, nome da ECU,
-  luz de injecao, erros gravados/pendentes/permanentes com descricao,
-  foto do defeito (freeze frame), distancia/tempo com luz acesa e desde
-  apagar, e lista de PIDs que a ECU aceita. Compartilhar relatorio em texto.
-- KM PAINEL x ECU, ANTES x AGORA: digite o KM do painel (botao KM painel),
-  salve o "antes" (botao Salvar antes) e compare depois: andou no painel,
-  andou na ECU e viagem do bordo. Odometro da ECU = PID A6; Clio 2002
-  provavelmente nao manda esse dado generico — ai mostra "sem dado", sem inventar.
-- Apagar erros: dupla confirmacao, so com carro parado, comando modo 04,
-  relê antes/depois e mostra o resultado. Nao conserta defeito; erro
-  permanente e codigo DF da Renault podem continuar. Monitores zeram.
-- Codigo DF do app oficial (DF146/DF006/DF125) e proprietario Renault e
-  nao sai pelo OBD generico. Em Diag mode, feche o EDIAG oficial, tire o
-  adaptador 10s, recoloque e conecte so no Cluster.
-
-Mantido: serial 9T8P20548083, foto real do Clio 360, ponteiros grossos,
-temas, marcas/modelos, abertura MICROTEXA, Atualizar pelo GitHub
-(microtexa/cluster-universal, main, mesma chave de assinatura).
+MANTIDO DA v12
+- Nao desconecta em segundo plano (servico + notificacao fixa).
+- Computador de bordo completo com viagem salva (so dado real fresco).
+- ECU visual: extrair dados/erros, KM painel x ECU antes/agora,
+  apagar erros da memoria com dupla confirmacao (so carro parado).
+- Serial 9T8P20548083, foto real do Clio 360, temas, marcas/modelos,
+  Atualizar pelo GitHub (microtexa/cluster-universal, main, mesma chave).
 Publicacao: subir Cluster-Universal.apk + cluster-version.json JUNTOS na
-raiz do repo; ai o botao Atualizar da v11 entrega a v12 dali mesmo.
+raiz do repo; ai o botao Atualizar da v12 entrega a v13 dali mesmo.
