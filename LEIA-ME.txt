@@ -1,11 +1,45 @@
-CLUSTER UNIVERSAL 22 • Clio Sedan 2002
+CLUSTER UNIVERSAL v15 — BUS INIT CORRIGIDO (instala por cima da v14)
 
-Instale por cima da v21 com Atualizar. Feche o aplicativo Ediag e toque em Conectar uma vez. Com o veículo parado, verifique se aparece Motor em rotação. Em caso de falha, Salvar log exporta o TXT. Compartilhe em privado, pois ele pode conter identificadores.
+O QUE ESTAVA ERRADO (foto 15:20: BUS INIT: ...ERROR, ponteiro parado)
+- A sonda antiga travava no ULTIMO protocolo testado (ISO 9141) mesmo
+  ele tendo falhado, e declarava "conectado/lendo" sem a ECU mandar
+  nenhum dado. Painel fake: erro meu.
+- Tempo de espera de 1,2s cortava o init lento do Clio no meio; a
+  resposta atrasada caia no comando seguinte e dessincronizava tudo.
+- Timing adaptativo agressivo (ATAT2) derruba KWP lento.
 
-A tela mostra Resposta em âmbar quando houve contato sem sensores válidos. ECU lendo em verde significa que algum sensor foi lido. O conta-giros requer uma amostra recente de RPM. O traço indica ausência de dados. A tensão OBD é medida pelo adaptador e não comprova comunicação com a injeção.
+O QUE A v15 FAZ
+- Tentativas na ordem do Clio 2001/2002 (Sirius, linha K), logando tudo:
+  1) Renault endereco fisico 7A, init LENTO 5 baud, header 817AF1,
+     wakeup tester-present, sessao 10A0 + identificacao 2180, PID 010C;
+  2) mesmo com ATKW0 (sem checagem de keyword);
+  3) generico endereco 33 lento, header C233F1;
+  4) Renault 7A rapido; 5) generico 33 rapido;
+  6) ISO 9141 lento header 686AF1; 7) automatico ATSP0 com 16s.
+- Config certa p/ KWP: ATAT0, ATSTFF, ATIB10 (10400), ATSW96.
+- SO declara "ECU lendo de verdade" quando chega PID real (41xx).
+  Sem dado: status honesto dizendo qual tentativa esta rodando.
+- Caminho que leu fica TRAVADO: reconexao reaplica so ele.
+- Poll com 3s + drenagem de resposta atrasada; se a ECU parar 3x,
+  reinicia o BUS INIT sozinho pelo caminho travado.
+- Se a ECU Renault responder sessao mas nao mandar rotacao generica
+  (010C), avisa na tela e segue pedindo + tester present, sem
+  inventar numero. Foto do LOG decide o proximo passo.
 
-A busca automática agora confere a origem de uma recusa mesmo quando ela aparece só na última consulta. O app verifica o protocolo antes de reconfigurar o adaptador. Um endereço confirmado não determina o modelo ou o mapa da ECU. A tela Sensores e o relatório registram informações para diagnóstico. A leitura dos sinais de carroceria ainda não foi validada. Use o painel original do veículo como referência.
+TESTE
+1) Atualizar -> v15. Carro ligado, parado, app EDIAG oficial FECHADO.
+2) Toca BLE. Status mostra as tentativas; quando ler, ponteiro de
+   rotacao mexe junto com o motor.
+3) Se nao ler: LOG -> foto da tela INTEIRA (sequencia V15 TENTATIVA).
 
-Em Painéis há seis modelos. Clio 2002 posiciona o conta-giros à esquerda e a velocidade à direita.
+MANTIDO
+- Carro funcional farol/pisca/porta/cinto + som (v14), foto Clio
+  redondo 8 vistas, logo Renault, segundo plano, bordo, ECU visual
+  KM painel x ECU, apagar erros com dupla confirmacao.
+- Serial 9T8P20548083, Atualizar pelo GitHub mesma chave.
+Publicacao: subir Cluster-Universal.apk + cluster-version.json +
+LEIA-ME.txt JUNTOS na raiz do repo; ai o Atualizar entrega a v15.
 
-Na versão 22, Sensores atualiza os valores enquanto a tela estiver aberta. O relatório inclui a posição da borboleta. Se a busca normal falhar, aguarde a tentativa OBD local com cabeçalhos e as tentativas KWP antes de salvar o log. A leitura específica da injeção Renault continua em investigação.
+V16 28/12: LOG v15 = ECU viva, modo 01 recusado (7F0111). Varredura 21xx + poll + byte que muda no LOG. Teste: Atualizar, BLE carro ligado, esperar scan, acelerar devagar parado, foto LOG inteiro.
+
+V23 (23.0, versionCode 23): fila serial limitada, timeout adaptativo, latencia e classificacao de erro no LOG. Base real v16 (estrutura v22 citada na ordem nao existia no projeto). Teste fisico no Clio pendente.
