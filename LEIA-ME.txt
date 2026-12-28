@@ -1,0 +1,46 @@
+CLUSTER UNIVERSAL v12 — SEGUNDO PLANO + COMPUTADOR DE BORDO + ECU (instala por cima da v11)
+
+1) NAO DESCONECTA AO SAIR DO APP
+- Ao tocar BLE/SPP, liga um servico em primeiro plano com notificacao fixa
+  "Cluster Universal conectado ao carro" + wake lock. Pode trocar de app,
+  apagar a tela ou abrir a camera: a conexao com o Ediag continua e o
+  computador de bordo segue contando. Tocar na notificacao volta pro painel.
+- Na primeira conexao ele pede deixar a bateria "sem restricoes" (Xiaomi/MIUI
+  mata app em segundo plano). Permita notificacoes quando o Android pedir.
+- Se o BLE cair, reconecta sozinho por ate 20 tentativas (antes eram 6).
+- PARAR manual desconecta de proposito. Forcar parada nas Configuracoes
+  tambem mata tudo (regra do Android, nenhum app evita).
+
+2) COMPUTADOR DE BORDO COMPLETO (botao Bordo no topo + resumo no painel)
+- Viagem salva no celular (nao perde ao fechar): km, tempo andando/parado,
+  velocidade media (andando e geral), maxima, combustivel gasto, consumo
+  medio L/100 km e km/L, consumo agora, autonomia estimada, nivel/litros
+  do tanque, custo se informar preco, agua/bateria/carga/tempo de motor.
+- So conta com dado REAL e fresco do carro (velocidade OBD). DEMO nao conta,
+  Diag mode nao conta, numero velho nao conta.
+- Consumo: PID 015E direto; se o carro nao mandar, estima pelo ar do motor
+  (MAF 0110) e avisa "(estimado)". Sem nenhum dos dois = "sem dado".
+- Tanque/preco configuraveis (padrao 50 L — confira o do seu carro).
+  Zerar viagem com confirmacao.
+
+3) ECU VISUAL (botao ECU embaixo)
+- Extrair ECU: protocolo, tensao, VIN/chassi, calibracao, CVN, nome da ECU,
+  luz de injecao, erros gravados/pendentes/permanentes com descricao,
+  foto do defeito (freeze frame), distancia/tempo com luz acesa e desde
+  apagar, e lista de PIDs que a ECU aceita. Compartilhar relatorio em texto.
+- KM PAINEL x ECU, ANTES x AGORA: digite o KM do painel (botao KM painel),
+  salve o "antes" (botao Salvar antes) e compare depois: andou no painel,
+  andou na ECU e viagem do bordo. Odometro da ECU = PID A6; Clio 2002
+  provavelmente nao manda esse dado generico — ai mostra "sem dado", sem inventar.
+- Apagar erros: dupla confirmacao, so com carro parado, comando modo 04,
+  relê antes/depois e mostra o resultado. Nao conserta defeito; erro
+  permanente e codigo DF da Renault podem continuar. Monitores zeram.
+- Codigo DF do app oficial (DF146/DF006/DF125) e proprietario Renault e
+  nao sai pelo OBD generico. Em Diag mode, feche o EDIAG oficial, tire o
+  adaptador 10s, recoloque e conecte so no Cluster.
+
+Mantido: serial 9T8P20548083, foto real do Clio 360, ponteiros grossos,
+temas, marcas/modelos, abertura MICROTEXA, Atualizar pelo GitHub
+(microtexa/cluster-universal, main, mesma chave de assinatura).
+Publicacao: subir Cluster-Universal.apk + cluster-version.json JUNTOS na
+raiz do repo; ai o botao Atualizar da v11 entrega a v12 dali mesmo.
