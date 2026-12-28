@@ -1,43 +1,48 @@
-CLUSTER UNIVERSAL v13 — SONDA KWP + FOTO NOVA + LOGO RENAULT (instala por cima da v12)
+CLUSTER UNIVERSAL v14 — CARRO FUNCIONAL + SOM (instala por cima da v13)
 
 O QUE MUDOU
-- FOTO NOVA do carro: Clio Sedan redondo 2001/2002 (folha que o Andre
-  mandou), 8 vistas de 45 em 45 graus girando 360 + vista de cima,
-  fundo transparente. Placa borrada nas fotos (repo e publico).
-- LOGO RENAULT original: losango cromado desenhado bonito na abertura
-  e no painel, no lugar do circulo amarelo antigo.
-- Quando o Kingbolen Ediag responde "Tip: Diag mode" (conecta mas nao le
-  sensor, mesmo com o carro ligado), agora ele NAO fica so esperando:
-  roda sozinho a SONDA KWP, so leitura, nesta ordem:
-  1) forca protocolo KWP no ELM: ATSP5 (init rapido), ATSP4 (5 baud),
-     ATSP3 (ISO 9141), confirmando com 0100/010C;
-  2) init explicito ATIIA33/ATIIA7A + ATFI (rapido) e ATSI (lento);
-  3) quadros KWP2000 de leitura em ASCII: StartCommunication 81
-     (funcional 33 e injecao Renault 7A), PID com cabecalho KWP,
-     identificacao 2180, tester present 3E00;
-  4) os mesmos quadros em BINARIO cru.
-- Se um canal Bluetooth (GATT) nao responder sensor, ele troca sozinho
-  pro proximo canal escrita/notify do Ediag (ate 8) e sonda de novo.
-  O canal certo pode nao ser o primeiro.
-- Se algum quadro responder sensor (41xx/C1/6180), ele trava aquele
-  caminho e o painel passa a ler rotação/velocidade por ele.
-- Botao novo: ECU -> Sonda KWP (roda na mao quando quiser).
-- LOG completo: cada comando, resposta e hex cru, sem apagar o comeco.
-  Se nao ler, toca LOG e manda foto da tela inteira: e ela que mostra
-  qual instrucao o Ediag aceita.
-- Nada de apagar erro/atuacao na sonda: so leitura.
+- O CARRO DA FOTO VIROU GUIA FUNCIONAL, nao enfeite pra girar:
+  * FAROL: acende os dois farois com brilho + feixe de luz pra frente
+    (frente/3-4), lanterna traseira acesa (costas) e farol+lanterna
+    de lado. Vista de cima tambem.
+  * PISCA: esquerdo, direito e alerta piscando em ambar na foto
+    (frente, costas, lateral com repetidor) + clique do pisca no som.
+  * FREIO: lanternas vermelhas fortes + brake-light central.
+  * RE: luzes brancas de re. PORTA ABERTA: porta desenhada
+    escancarada na foto + aviso grande piscando. SEM CINTO: aviso
+    vermelho piscando sobre o carro.
+  * FAIXA DE ESTADO embaixo do carro: Farol, Pisca esq/dir, Freio,
+    Re, Porta, Cinto — aceso/apagado/sem dado, com bolinha colorida.
+  * Chamadas do card agora mostram Farol, Pedal do freio e
+    Portas/Cinto de verdade (antes era "sem dado" fixo).
+- SOM DO MOTOR (botao novo 🔊 Som no topo):
+  * Ao ligar o carro (rotacao real sobe), sai som de partida e o
+    ronco sintetizado segue a rotacao: marcha lenta ronca baixo,
+    acelerou, o som sobe junto. Volume ajustavel e salvo, liga/
+    desliga salvo. Clique do pisca junto.
+  * So toca com rotacao de verdade (ou DEMO) e app na tela.
+- HONESTIDADE DO DADO: a ECU do motor do Clio 2002 nao manda
+  farol/pisca/porta/cinto pelo OBD generico. Sem dado real, nada
+  acende sozinho fingindo leitura. No botao 🔊 Som tem botoes de
+  TESTE MANUAL (farol, piscas, alerta, freio, porta, cinto, re)
+  rotulados MANUAL na tela, pra acender junto com o carro e ver
+  funcionando. A DEMO mostra o ciclo completo sozinha. Se um dia
+  vier dado real da carroceria, o mesmo desenho acende sozinho.
 
 TESTE
-1) Atualizar -> v13. Carro ligado, parado. Fecha o app EDIAG oficial.
-2) Toca BLE e espera: status mostra "Sonda KWP tentando instrucao".
-3) Se ler: ponteiros mexem. Se nao ler: LOG -> foto da tela inteira.
+1) Atualizar -> v14. Toca ▶ DEMO: farol aceso, pisca esq/dir,
+   freio na frenagem, alerta+porta aberta no fim do ciclo, aviso
+   sem cinto no comeco, som do motor seguindo o giro.
+2) Toca 🔊 Som: ajusta volume, testa farol/pisca/porta/cinto na mao.
+3) No carro: BLE como antes (sonda KWP da v13 mantida). Som sai
+   quando a rotacao real aparecer.
 
-MANTIDO DA v12
-- Nao desconecta em segundo plano (servico + notificacao fixa).
-- Computador de bordo completo com viagem salva (so dado real fresco).
-- ECU visual: extrair dados/erros, KM painel x ECU antes/agora,
-  apagar erros da memoria com dupla confirmacao (so carro parado).
-- Serial 9T8P20548083, foto real do Clio 360, temas, marcas/modelos,
-  Atualizar pelo GitHub (microtexa/cluster-universal, main, mesma chave).
-Publicacao: subir Cluster-Universal.apk + cluster-version.json JUNTOS na
-raiz do repo; ai o botao Atualizar da v12 entrega a v13 dali mesmo.
+MANTIDO
+- Sonda KWP automatica no Diag mode + LOG completo (v13).
+- Foto nova Clio redondo 8 vistas + logo Renault cromado.
+- Segundo plano sem desconectar, computador de bordo, ECU visual
+  com KM painel x ECU e apagar erros com dupla confirmacao.
+- Serial 9T8P20548083, temas, marcas/modelos, Atualizar pelo
+  GitHub (microtexa/cluster-universal, main, mesma chave).
+Publicacao: subir Cluster-Universal.apk + cluster-version.json +
+LEIA-ME.txt JUNTOS na raiz do repo; ai o Atualizar entrega a v14.
