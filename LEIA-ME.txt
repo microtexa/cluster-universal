@@ -312,3 +312,31 @@ V25 (25.0, versionCode 34) — arquivo MainActivity.kt do Andre
   morto, EDIAG oficial fechado -> Conectar -> esperar -> Salvar log e
   mandar TXT/foto (linhas V25 / V24.9 KWP33 / TesterPresent / 1A80).
   NAO afirmo ponteiro mexendo antes desse teste com motor ligado.
+
+V26 (26.0, versionCode 35) — varredura completa (arquivos do Andre)
+- MainActivity_v26.kt e MainActivity_3.kt avaliados: sao telas de log em
+  Kotlin/coroutines que substituiriam o painel do ChatGPT (sem painel,
+  atualizador e segundo plano). NAO aplicados como estao. O segundo
+  arquivo (KWP33 + 3E + 1A80) ja estava na 24.9/25.
+- Novo em Mais > Varredura completa V26, SO LEITURA, no painel:
+  1) INIT: 72 combinacoes ATSP5/4/3 x headers C233F1/817AF1/8110F1/
+     686AF1 x (fast ATFI | slow ATIIA+ATSI 33/7A/10/01/11). Para na
+     primeira com BUS INIT OK confirmada por 3E->7E ou 1A80->5A80.
+     Nunca ATSW96/ATWM antes do init. Progresso [i/72] no status/log,
+     botao Parar varredura no menu.
+  2) IDs: 21 00..FF e 1A 00..FF; so positivos 61xx/5Axx registrados,
+     negativos contados, TesterPresent 3E a cada ~2s.
+  3) Snapshot A / Snapshot B (reabre o init vencedor) e Comparar A x B
+     mostrando so o que mudou, byte a byte — e assim que se descobre
+     RPM/velocidade/farol/pisca pelo que muda de verdade no carro.
+  Nenhum byte vira ponteiro/luz sem mapeamento provado. Sem escrita,
+  atuador ou apagar erro na varredura.
+- Mantidos: 9 paineis + Clio 360, KWP33/3E/1A80, sonda UCH 26,
+  atualizador de duas fontes, mesma assinatura (instala por cima).
+- Publicacao: raiz da main + release v26 JUNTOS (regra da 24.7).
+- Teste: Atualizar -> 26 -> Conectar com motor LIGADO parado, freio de
+  mao, ponto morto, EDIAG oficial fechado -> Mais > Varredura completa
+  V26 -> 1) Varredura completa (pode demorar minutos) -> Snapshot A ->
+  acelerar devagar parado / ligar farol e alerta -> Snapshot B ->
+  Comparar A x B -> Salvar log e mandar TXT/foto (linhas V26).
+  NAO afirmo ponteiro mexendo antes desse teste com motor ligado.
