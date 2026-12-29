@@ -522,3 +522,26 @@ Mapa candidato calibrado pelo painel (750 rpm quente): RPM=21A1 bytes1-2/4*0,86,
 arrefecimento=21A6 byte2+40 (~93C), MAP=21A3 byte6 (~39 kPa),
 admissao=21A6 byte9 (~23C), borboleta=21A1 byte4. Confirmar acelerando
 parado: ponteiro tem que acompanhar o motor; mandar LOG novo.
+
+V33 (29/12, foto do Andre): OBD WiFi - le o adaptador "WiFi OBDII
+Interface / Supports All OBDII protocols" pelo mesmo canal ELM do
+Kingbolen (um comando por vez, espera '>', sonda 7A lento/ATSP0,
+quadros 21A1-A9, poll rapido e mapa candidato V32 iguais).
+- Mais > OBD WiFi V33 (primeiro item): passo a passo + CONECTAR.
+  1) Adaptador no OBD, motor ligado. 2) Celular na rede WiFi DO
+  ADAPTADOR (nome tipo OBDII/WiFi_OBDII; aviso "sem internet" =
+  aceitar/manter). 3) CONECTAR OBD WIFI.
+- Endereco padrao desse adaptador: 192.168.0.10:35000 (TCP).
+  Reservas automaticas: 192.168.0.10:23, 192.168.1.10:35000,
+  10.0.0.10:35000. Cada tentativa vai pro LOG.
+- O app amarra o processo a rede WiFi (bindProcessToNetwork), senao
+  o Android manda o socket pela rede movel e nada responde. Parar
+  desamarra e a internet/Atualizar volta.
+- Permissoes novas: ACCESS_NETWORK_STATE, CHANGE_NETWORK_STATE,
+  ACCESS_WIFI_STATE. Paineis do ChatGPT, Clio 360, diagnostico V30,
+  esforco V31 e ECU viva V32 intactos.
+- Teste: Atualizar -> 33 -> rede do adaptador -> Mais > OBD WiFi ->
+  CONECTAR -> ponteiro/parametros -> Salvar log e mandar TXT.
+- Publicar RAIZ da main (Cluster-Universal.apk +
+  Cluster-Universal-33.apk + cluster-version.json + LEIA-ME.txt
+  JUNTOS) + release v33 Latest com os mesmos 4 (regra V24.7).
