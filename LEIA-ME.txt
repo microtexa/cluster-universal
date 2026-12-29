@@ -360,3 +360,49 @@ V27 (27.0, versionCode 36) — 28/12 23:41 log analisado
   mao, ponto morto, EDIAG oficial fechado -> esperar scan21 -> Salvar
   log e mandar TXT/foto (linhas V27).
 - Publicar RAIZ da main + release v27 JUNTOS (regra V24.7).
+
+V28 (28.0, versionCode 37) — Sirius 32 + auditoria do enxame
+- Base mantida: painel do ChatGPT (Pilot, 9 paineis) + Clio 360, sem
+  substituir/apagar nada. Mesma assinatura, instala por cima.
+- Protocolo (log real ATSP0 achou ECU 7A, 83F17A7F01117F): ATH1 ANTES
+  do primeiro 0100 (origem sai do proprio quadro, sem repetir 0100);
+  pos-contato ATSTFF+ATAT0, 3E funcional, tenta fisico 817AF1+3E
+  (volta funcional C233F1 se NO DATA), sessao 10A0 aceitando "50"
+  sozinha ou 50A0 (se recusar, 10C0 aceitando 50/50C0; nunca 1081 nem
+  3E00), 2180 validando remetente+checksum, 1A80 uma unica sonda fora
+  do poll, quadros prioritarios 21A0-AF/2182/21C6/C7/21F0/F1/21FC-FF
+  crus no LOG, 3E se ocioso >1,5s, 7Fxx78 responsePending aguarda sem
+  reenviar, ATRV no maximo a cada 30s na sessao. Um so keep-alive:
+  3E explicito, sem ATWM.
+- Contato provado (7F0111+remetente) nunca cai em ATD/ATFI/ATSI nem em
+  fallback 010C/010D: sessao preservada igual com ou sem quadro KWP.
+- scan21: lista prioritaria primeiro, 3E a cada <=2s, ATSTFF mantido,
+  61xx validado por remetente+checksum com ATH1 (nunca indexOf),
+  aborta apos ~8 NO DATA seguidos revalidando 3E+2180, idle 5s
+  (P3max) antes de re-init.
+- Poll nao desiste sem recuperar: ATSTFF -> 3E -> 10A0/10C0 -> 3E ->
+  alternar header funcional/fisico com 3E. Reconexao BLE tenta 3E com
+  ajustes guardados {origem, header, sessao, quadros} antes de
+  re-sondar.
+- Canal: drain expira em ~15s com log V28 e reconecta o GATT 1x sem
+  ATD; bloco incompativel descartado dentro do prazo esperando o
+  proximo '>'; sendAndWait nunca retorna null; payload/frame null-safe.
+- BLE: transportReady so apos CCCD confirmado (falha = retry e
+  proximo par), operacoes GATT serializadas, serial 9T8P20548083 com
+  prioridade no scan, watchdog connectGatt 12s.
+- Tensao ATRV <12,4V sem contato: 1 tentativa + aviso p/ ligar o
+  motor. Teste manual (farol/porta/cinto) limpo ao conectar/parar e
+  rotulado (manual). Sem dado = sem dado; nenhum offset RPM inventado;
+  nenhuma escrita na ECU/atuador/apagar erro automatico.
+- Autoteste V28 por caso no log (quadros 83F17A7F01117F,
+  84F17A6180AABB35, 5A80, 7E, 7F21, forma longa, checksum errado
+  rejeitado, "50" sozinha aceita como sessao).
+- Teste: Atualizar -> 28 -> MOTOR LIGADO parado, freio de mao, ponto
+  morto, EDIAG oficial FECHADO -> Conectar -> esperar negociacao +
+  scan21 (linhas V28 no LOG) -> acelerar devagar parado -> Salvar log
+  e mandar o TXT. NAO afirmo ponteiro mexendo antes desse teste com
+  motor ligado + log: quadro 21xx cru ainda nao vira RPM sem
+  mapeamento provado.
+- Publicar RAIZ da main (Cluster-Universal.apk + cluster-version.json
+  + LEIA-ME.txt JUNTOS) + release v28 Latest com Cluster-Universal.apk
+  E Cluster-Universal-28.apk identicos + JSON + LEIA-ME (regra V24.7).
