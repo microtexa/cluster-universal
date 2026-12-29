@@ -406,3 +406,32 @@ V28 (28.0, versionCode 37) — Sirius 32 + auditoria do enxame
 - Publicar RAIZ da main (Cluster-Universal.apk + cluster-version.json
   + LEIA-ME.txt JUNTOS) + release v28 Latest com Cluster-Universal.apk
   E Cluster-Universal-28.apk identicos + JSON + LEIA-ME (regra V24.7).
+
+CLUSTER UNIVERSAL V29 — 7A LENTO PRIMEIRO (instala por cima da V28)
+- Sequencia verificada 29/12: Sirius 32 do Clio II e 0x7A KWP2000 com
+  init lento 5 baud (sync 55, key bytes D0 8F, complemento 85); fast
+  init sem resposta e comum nessa ECU. PRIMEIRA tentativa agora e o
+  7A lento, sem busca automatica antes:
+  ATZ ATE0 ATL0 ATS0 ATH1 ATAL ATKW0 ATSW00 ATSP4 ATIIA7A
+  ATSH817AF1 ATSTFF ATAT0 ATIB10 (silencio 1,1s) ATSI
+  -> BUS INIT OK -> ATWM817AF13E + ATSW96 -> 10A0 (50) -> 2180
+  (6180, remetente+checksum) -> scan21 na mesma sessao.
+- Correcoes sobre a sequencia colada, pelo log real: ATWM/ATSW96 NAO
+  entram antes do ATSI (wakeup periodico no 5-baud foi o erro da
+  24.2); keep-alive so apos o BUS INIT OK e ATSW00 antes do poll
+  (um so keep-alive: 3E explicito). Sem 0100/010C nesta rota.
+- Reserva mantida: se o lento falhar, ATSP0 automatico roda em
+  seguida — foi ele que achou a 7A no log 28/12 23:41 (protocolo 5,
+  83F17A7F01117F), entao fast nao e impossivel neste carro. ATI ja
+  conhecido do log: ELM327 v1.4b (nao e clone v2.1).
+- Se der BUS INIT ERROR no lento E na reserva: conferir ignicao
+  ligada/painel aceso e pino 7 do OBD ~12V p/ massa em repouso
+  (multimetro, ignicao ligada). Log V29 registra a falha.
+- Teste: Atualizar -> 29 -> MOTOR LIGADO parado, freio de mao, ponto
+  morto, EDIAG oficial FECHADO -> Conectar -> linhas V29 no LOG
+  (7A LENTO / BUS INIT / 10A0 / 2180 / scan21) -> acelerar devagar
+  parado -> Salvar log e mandar o TXT. Ponteiro so com leitura real
+  mapeada; quadro 21xx cru ainda nao vira RPM sem mapeamento provado.
+- Publicar RAIZ da main (Cluster-Universal.apk + cluster-version.json
+  + LEIA-ME.txt JUNTOS) + release v29 Latest com Cluster-Universal.apk
+  E Cluster-Universal-29.apk identicos + JSON + LEIA-ME (regra V24.7).
