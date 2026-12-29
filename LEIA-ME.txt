@@ -435,3 +435,45 @@ CLUSTER UNIVERSAL V29 — 7A LENTO PRIMEIRO (instala por cima da V28)
 - Publicar RAIZ da main (Cluster-Universal.apk + cluster-version.json
   + LEIA-ME.txt JUNTOS) + release v29 Latest com Cluster-Universal.apk
   E Cluster-Universal-29.apk identicos + JSON + LEIA-ME (regra V24.7).
+
+CLUSTER UNIVERSAL V30 — DIAGNOSTICO UCH 26 + PINO 7 + ETIQUETA ECU
+(instala por cima da V29, mesma assinatura)
+- Sair do loop de versoes: BUS INIT ERROR prova que app/Bluetooth/ELM
+  executaram; quem falhou foi ELM<->modulo no fio K. Tres dados decidem:
+  (1) UCH 26 responde? (2) tensao do pino 7 p/ massa com ignicao ligada
+  (~12V em repouso = linha viva; 0V/flutuando = fio interrompido);
+  (3) foto da etiqueta da ECU (Sirius/Marelli/outra muda endereco e
+  protocolo; 7A lento era hipotese sem etiqueta confirmada).
+- Novo em Mais (primeiro item): Diagnostico V30. Uma tentativa limpa de
+  cada protocolo na UCH 26, para no primeiro BUS INIT OK, so leitura:
+  SP4 KWP lento:  ATZ ATE0 ATL0 ATS0 ATH1 ATAL ATKW0 ATSW00 ATSP4
+    ATIIA26 ATSH8126F1 ATSTFF ATAT0 ATIB10 (silencio 1,1s) ATSI
+  SP5 KWP fast:   mesma base com ATSP5 ... ATSH8126F1 ... ATFI
+  SP3 ISO9141-2:  mesma base com ATSP3 ATIIA26 ATSH6826F1 ... ATSI
+    (header fisico 6826F1 exploratorio; resposta 48F126.. com checksum
+    conferido pelo parser novo do ElmChannel)
+  Quem responder: 10A0 (50) -> 10C0 se recusar -> 2180, tudo no LOG.
+  A sonda Carroceria UCH 26 tambem ganhou SP3 (era SP4/SP5).
+- Veredito no LOG e na tela: se a UCH responder em qualquer SP,
+  adaptador faz esse init e a linha K esta viva ate a UCH; defeito fica
+  do lado da injecao (endereco/protocolo/alimentacao/etiqueta). Se nao
+  responder em SP4/SP5/SP3, NAO prova adaptador morto: o ATSP0 fast ja
+  achou a ECU 7A em 28/12 (83F17A7F01117F) e o EDIAG oficial leu
+  DF146/DF006/DF125. Restam slow init nao real no clone ELM327 v1.4b,
+  endereco da UCH do ano diferente, ignicao ou pino 7.
+- Registrar pino 7 / etiqueta (botao no diagnostico e no veredito):
+  digita a tensao medida e o texto da etiqueta; fica salvo no aparelho
+  e entra no LOG/Sensores. Foto da etiqueta mandar a parte.
+- Teste fora do app (terminal ELM, p/ matar a duvida): ATZ / ATSP4 /
+  ATIIA26 / ATSH8126F1 / ATSI — se fora do app tambem der BUS INIT
+  ERROR, nao e o codigo: e adaptador ou carro.
+- O diagnostico reseta o ELM e troca de modulo; a sessao do motor
+  religa pela sonda normal depois. Painel do ChatGPT (9 paineis) +
+  Clio 360 intactos; sem leitura inventada; ponteiro so com dado real.
+- Teste: Atualizar -> 30 -> carro parado, freio de mao, ponto morto,
+  ignicao ligada/painel aceso, EDIAG oficial FECHADO -> Conectar ->
+  Mais > Diagnostico V30 -> Rodar teste UCH 26 -> Registrar pino 7 /
+  etiqueta -> Salvar log e mandar TXT + foto da etiqueta da ECU.
+- Publicar RAIZ da main (Cluster-Universal.apk + Cluster-Universal-30.apk
+  + cluster-version.json + LEIA-ME.txt JUNTOS) + release v30 Latest com
+  os mesmos 4 arquivos (regra V24.7).
