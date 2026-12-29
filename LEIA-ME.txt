@@ -513,3 +513,12 @@ CLUSTER UNIVERSAL V31 — ESFORCO GPS/ECU 0-100% (instala por cima da V30)
 - Publicar RAIZ da main (Cluster-Universal.apk + Cluster-Universal-31.apk
   + cluster-version.json + LEIA-ME.txt JUNTOS) + release v31 Latest com
   os mesmos 4 arquivos (regra V24.7).
+
+V32 (29/12, log real carro ligado): ECU 7A VIVA - quadros 21A1-A9 respondendo,
+3E->7E, 10A0->50. Bug corrigido: origem guardada 33 descartava quadro valido
+de 7A ("sem quadro", sessao morta em loop); agora quadro valido corrige a
+origem. Poll rapido A1/A2/A3/A6 + ATST19 (era 2,2s por consulta).
+Mapa candidato calibrado pelo painel (750 rpm quente): RPM=21A1 bytes1-2/4*0,86,
+arrefecimento=21A6 byte2+40 (~93C), MAP=21A3 byte6 (~39 kPa),
+admissao=21A6 byte9 (~23C), borboleta=21A1 byte4. Confirmar acelerando
+parado: ponteiro tem que acompanhar o motor; mandar LOG novo.
