@@ -293,3 +293,22 @@ V24.9 (24.9, versionCode 33) — codigo ClusterBleClient.kt do Andre
   morto, EDIAG oficial fechado -> Conectar -> esperar -> Salvar log e
   mandar TXT/foto (linhas V24.9 KWP33 / TesterPresent / 1A80).
   NAO afirmo ponteiro mexendo antes desse teste com motor ligado.
+
+V25 (25.0, versionCode 34) — arquivo MainActivity.kt do Andre
+- O arquivo substituiria a tela de entrada por uma tela simples de log
+  (sem painel do ChatGPT, sem atualizador, sem segundo plano) e exige
+  Kotlin/coroutines, que o build Java nao tem. NAO aplicado como esta:
+  regra do Andre e atualizar em cima do painel do ChatGPT.
+- Aproveitado o que presta: busca BLE tambem pelo servico UART 49535343
+  anunciado, mesmo sem nome no adaptador; dicas de nome king/v-link/vgate;
+  escrita BLE em pedacos de ate 20 bytes com 30ms entre eles (clone ELM
+  perde bytes se receber rapido demais).
+- Ja existia e foi mantido: KWP funcional 33 fast init primeiro,
+  TesterPresent 3E a cada 2,5s, sonda 1A80/21xx, reconexao BLE 3s,
+  nova tentativa de init com BLE conectado, 9 paineis + Clio 360,
+  sonda UCH 26, atualizador de duas fontes. Mesma assinatura.
+- Publicacao: raiz da main + release v25 JUNTOS (regra da 24.7).
+- Teste: Atualizar -> 25 -> motor LIGADO parado, freio de mao, ponto
+  morto, EDIAG oficial fechado -> Conectar -> esperar -> Salvar log e
+  mandar TXT/foto (linhas V25 / V24.9 KWP33 / TesterPresent / 1A80).
+  NAO afirmo ponteiro mexendo antes desse teste com motor ligado.
