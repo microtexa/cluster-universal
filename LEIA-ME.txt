@@ -545,3 +545,22 @@ quadros 21A1-A9, poll rapido e mapa candidato V32 iguais).
 - Publicar RAIZ da main (Cluster-Universal.apk +
   Cluster-Universal-33.apk + cluster-version.json + LEIA-ME.txt
   JUNTOS) + release v33 Latest com os mesmos 4 (regra V24.7).
+
+V34 (34.0, versionCode 43) — 29/12, correcao ATKW WiFi
+- Log do Andre (Cluster 32/33, adaptador WiFi ELM v1.5, ATRV 11,7V):
+  conectou em 192.168.0.10:35000, ATI/ATRV/ATZ OK, mas o ATKW0
+  respondia "1:-- 2:--" (keywords), o app descartava como
+  incompativel, travava 15s no drain e repetia em loop sem nunca
+  chegar no ATSW00/ATSP4/ATSI. Nao era o adaptador morto: era o
+  ATKW0, que esse clone nao aceita como comando.
+- V34: ATKW0 REMOVIDO de todas as sequencias (7A lento V29,
+  diagnostico UCH 26 V30, tentativa legada). Defesa no canal:
+  resposta de keywords (1:-- / --) conta como resposta, nunca
+  bloqueia no drain. Resto igual: paineis ChatGPT, Clio 360,
+  ECU viva V32, OBD WiFi V33, esforco V31, diagnostico V30.
+- Teste: Atualizar -> 34 -> motor LIGADO (11,7V e bateria fraca;
+  ligado deve passar de 13V) -> entrar na rede WiFi do adaptador
+  -> Mais > OBD WiFi V34 -> CONECTAR OBD WIFI -> ponteiro/
+  parametros -> Salvar log e mandar o TXT. Se o ATSI der
+  BUS INIT ERROR com motor ligado, o log novo mostra a etapa
+  seguinte (init), nao mais o loop do ATKW0.
