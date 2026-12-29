@@ -259,3 +259,17 @@ Correcao: o Atualizar agora consulta as DUAS fontes (raiz da main e asset
 cluster-version.json da release mais nova) e usa o maior versionCode.
 REGRA DE PUBLICACAO: toda versao nova precisa atualizar JUNTOS os arquivos
 da raiz da main E criar a release - nunca so a release.
+
+V24.8 (28/12/2026) — arquivo do Qwen (obd_reader.py) avaliado e testado:
+- NAO entrou como esta: e Python de PC via porta serial (pyserial), nao
+  Android/BLE; usa SHR010C e ATSP<nome-do-protocolo>, comandos que o ELM327
+  nao aceita (o pedido certo e so "010C"); init ATSP0 generico, que ja
+  falhou no Clio; enderecos CAN 7E0/7E8 nao valem na linha K do Clio 2002;
+  leitura sem esperar o prompt ">" dessincroniza o adaptador.
+- Aproveitado o que presta: estatisticas da sessao (RPM min/media/max,
+  velocidade media/max, so de leitura real) em Sensores e no cabecalho do
+  log; Mais > Salvar leituras CSV exporta as leituras reais da sessao
+  (segundos,rpm,kmh,arref,map,borboleta,tensao do adaptador).
+- Painel do ChatGPT (Pilot/HUD), 9 paineis, Clio 360, sonda UCH 26 e
+  atualizador de duas fontes mantidos. Mesma assinatura, instala por cima.
+- REGRA: publicar raiz da main + release JUNTOS, nunca so a release.
