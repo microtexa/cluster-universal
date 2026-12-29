@@ -106,3 +106,20 @@ V24.1 (24.1, versionCode 25) — 28/12 noite
   ou Conectar BLE p/ Kingbolen -> carro ligado parado, EDIAG
   oficial fechado -> esperar -> Salvar log e mandar TXT/foto.
   NAO afirmo que o ponteiro mexe antes desse teste.
+
+V24.2 (24.2, versionCode 26) — correcao pelo LOG real 28/12 21:14
+- LOG do Andre: Kingbolen BLE vivo (ATI ELM327 v1.4b, canal GATT unico
+  49535343), mas ECU sem resposta: 0100/010C/010D SEARCHING... UNABLE
+  TO CONNECT, sonda local 5 consultas de 9,5s sem quadro, KWP 7A lento
+  (ATSI) e rapido (ATFI) BUS INIT ERROR, ATRV caindo 12,11 -> 11,82V
+  (motor desligado, sem carga do alternador). SPP OBDII seguro falhou
+  (adaptador classico provavelmente fora da tomada) e caiu p/ inseguro.
+- Correcoes: 1) apos UNABLE no 0100 nao repete 010C/010D (5s cada no
+  mesmo erro); 2) sonda local sai na hora se 0100 nao trouxer quadro;
+  3) tabela KWP completa de volta: 7A lento, 7A KW0, generico 33 lento,
+  7A rapido, 33 rapido, ISO9141 proto 3 header 686AF1, com ATIIA em
+  todas (antes so 7A e sem ATIIA no rapido); 4) tensao <12,4V sem
+  contato avisa na tela p/ ligar ignicao/motor e reconectar.
+- Teste: Atualizar -> 24.2 -> MOTOR LIGADO parado, freio de mao, ponto
+  morto, EDIAG oficial fechado -> Conectar BLE -> esperar a sonda ->
+  Salvar log e mandar TXT/foto. NAO afirmo ponteiro mexendo antes disso.
