@@ -273,3 +273,23 @@ V24.8 (28/12/2026) — arquivo do Qwen (obd_reader.py) avaliado e testado:
 - Painel do ChatGPT (Pilot/HUD), 9 paineis, Clio 360, sonda UCH 26 e
   atualizador de duas fontes mantidos. Mesma assinatura, instala por cima.
 - REGRA: publicar raiz da main + release JUNTOS, nunca so a release.
+
+V24.9 (24.9, versionCode 33) — codigo ClusterBleClient.kt do Andre
+- Arquivo Kotlin nao entra como esta: build e Java sem Kotlin/coroutines.
+  Conceitos reescritos no canal BLE existente (painel do ChatGPT mantido).
+- Diagnostico do arquivo: modo 01 recusado pela ECU (7F0111) = linguagem
+  errada, nao falta de link; sem keep-alive a sessao KWP cai e o app entra
+  em loop ATFI/BUS INIT ERROR.
+- Novo: KWP funcional 33 fast init PRIMEIRO (ATE0 ATL0 ATS0 ATH1 ATAT1
+  ATSW00 ATSP5 ATSHC233F1 ATFI), antes das sondas modo 01. Sonda com
+  header ligado: 1A80, 10C0, 2180 (0100 so se nada responder), logando
+  remetente de cada quadro. Header fisico 81<remetente>F1 se identificado.
+- Keep-alive explicito: TesterPresent 3E a cada 2,5s no poll; 3 falhas =
+  sessao perdida e reinicia. ECU viva sem RPM/21xx NAO volta pro modo 01:
+  mantem sessao e sonda 1A80 + 21xx rotativo crus no LOG (sem conversao
+  inventada; quadro 61xx que aparecer entra no poll de quadros).
+- Publicacao: raiz da main + release v24.9 JUNTOS (regra da 24.7).
+- Teste: Atualizar -> 24.9 -> motor LIGADO parado, freio de mao, ponto
+  morto, EDIAG oficial fechado -> Conectar -> esperar -> Salvar log e
+  mandar TXT/foto (linhas V24.9 KWP33 / TesterPresent / 1A80).
+  NAO afirmo ponteiro mexendo antes desse teste com motor ligado.
