@@ -564,3 +564,20 @@ V34 (34.0, versionCode 43) — 29/12, correcao ATKW WiFi
   parametros -> Salvar log e mandar o TXT. Se o ATSI der
   BUS INIT ERROR com motor ligado, o log novo mostra a etapa
   seguinte (init), nao mais o loop do ATKW0.
+
+V35 (35.0, versionCode 44) — 29/12, VELOCIDADE GPS (projeto ECU pausado)
+- Decisao do Andre: parar de depender do adaptador/ECU por enquanto e
+  usar o GPS do celular igual ao velocimetro do Google Maps.
+- Ponteiro + numero de velocidade de TODOS os 9 paineis agora vem do
+  GPS quando a ECU nao manda velocidade: suavizado ~0,6s, parado
+  mostra 0 (abaixo de 2 km/h nao treme), fonte rotulada GPS na tela.
+  Se a ECU ler velocidade um dia, ela assume sozinha (fonte ECU).
+- Mais > Velocidade GPS V35: velocidade agora, estado do GPS, maxima
+  e distancia da sessao pelo GPS, zerar, permitir localizacao/ligar.
+- Precisa: localizacao precisa permitida + GPS ligado. Tunel/garagem
+  derruba o sinal e volta sozinho. Esforco GPS V31 segue igual.
+- Nada removido: paineis ChatGPT, Clio 360, Kingbolen BLE, OBD WiFi
+  V34, diagnostico V30 e ECU viva V32 continuam no app p/ quando ele
+  quiser retomar (ESP32/cabo/outra pessoa).
+- Teste: Atualizar -> 35 -> permitir localizacao -> andar (passageiro
+  olhando): ponteiro/numero sobem com o carro, parado volta a 0.
