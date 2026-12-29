@@ -340,3 +340,23 @@ V26 (26.0, versionCode 35) — varredura completa (arquivos do Andre)
   acelerar devagar parado / ligar farol e alerta -> Snapshot B ->
   Comparar A x B -> Salvar log e mandar TXT/foto (linhas V26).
   NAO afirmo ponteiro mexendo antes desse teste com motor ligado.
+
+V27 (27.0, versionCode 36) — 28/12 23:41 log analisado
+- O log PROVOU contato com a ECU: ATSP0 automatico achou protocolo 5
+  (ISO 14230-4 KWP FAST) e 0100 respondeu 83F17A7F01117F = modulo 7A
+  recusando modo 01 (7F0111), checksum valido. ATRV 11,57V (motor
+  desligado/bateria baixa — testar com motor LIGADO).
+- Erro nosso: depois do contato, trocamos p/ header fisico 817AF1 com
+  timeout padrao do ELM (~200ms) e 2180/10C0/010C viraram NO DATA em
+  ~270ms; em seguida ATD/local e ATFI/ATSI manuais derrubaram a sessao
+  (BUS INIT ERROR repetido).
+- Correcao V27: ATSP0 PRIMEIRO (unico init que achou a ECU); sessao
+  preservada sem ATD/re-init; ATSTFF+ATAT0; sonda 3E/1A80/10C0/2180
+  primeiro no header funcional que respondeu, depois no fisico
+  817AF1; scan21 na mesma sessao; sem quadro 21xx, mantem sessao com
+  TesterPresent 3E e sonda 1A80/21xx no poll. Autoteste corrigido.
+- Sem conversao inventada: ponteiro so mexe com leitura real.
+- Teste: Atualizar -> 27 -> Conectar com motor LIGADO parado, freio de
+  mao, ponto morto, EDIAG oficial fechado -> esperar scan21 -> Salvar
+  log e mandar TXT/foto (linhas V27).
+- Publicar RAIZ da main + release v27 JUNTOS (regra V24.7).
