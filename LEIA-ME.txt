@@ -477,3 +477,39 @@ CLUSTER UNIVERSAL V30 — DIAGNOSTICO UCH 26 + PINO 7 + ETIQUETA ECU
 - Publicar RAIZ da main (Cluster-Universal.apk + Cluster-Universal-30.apk
   + cluster-version.json + LEIA-ME.txt JUNTOS) + release v30 Latest com
   os mesmos 4 arquivos (regra V24.7).
+
+CLUSTER UNIVERSAL V31 — ESFORCO GPS/ECU 0-100% (instala por cima da V30)
+- Esforco nao e PID, e calculo. Barra nova em TODOS os 9 paineis, sem
+  apagar nenhum cartao: verde 0-40% cruzeiro/economico, amarelo 40-75%
+  trabalhando, vermelho 75-100% pe embaixo/subida/ultrapassagem.
+- SEM ECU (caso de hoje): estima pelo GPS do celular.
+  P = m*a*v + m*g*v*sen(inclinacao) + arrasto; esforco = P/Pmax*100.
+  Clio: massa 1050 kg com motorista, Pmax 51 kW (70 cv). Aceleracao sai
+  da variacao da velocidade do GPS; inclinacao, da variacao de altitude;
+  suavizacao exponencial de ~1 s p/ o numero nao pular. Rotulo honesto
+  na barra: "ESFORCO GPS EST." — e estimativa, nao leitura da ECU.
+  Abaixo de 5 km/h mostra "-" (parado o GPS so faz ruido). GPS ruim/
+  velho/sem permissao: mostra "-" com o motivo, nunca numero inventado.
+- COM ECU lendo de verdade: mesmo mostrador, fonte troca sozinha p/
+  dado real: 50% carga (PID 04) + 30% borboleta (PID 11) + 20% RPM
+  normalizado (RPM/6000). Se so parte dos PIDs estiver fresca, os pesos
+  renormalizam entre os presentes. Rotulo vira "ESFORCO ECU".
+- Permissao de localizacao precisa entra no pedido de abertura (junto
+  com Bluetooth); Mais > Esforco GPS/ECU V31 explica, mostra GPS/
+  velocidade/aceleracao/inclinacao atuais e pede a permissao se faltar.
+  GPS so roda com o app na tela (para no onPause, economia de bateria).
+  Sensores e o resumo do LOG mostram esforco + fonte + estado do GPS.
+- Nada muda na comunicacao: diagnostico V30 UCH 26 SP4/SP5/SP3, sonda
+  7A lento, varredura, paineis do ChatGPT e Clio 360 intactos. Os 3
+  dados continuam decidindo o adaptador: UCH 26, tensao do pino 7 e
+  foto da etiqueta da ECU. Esforco GPS nao prova ECU conectada.
+- Autoteste V31 ganhou 8 casos de esforco (parado vira traco, cruzeiro
+  100 km/h ~16%, acelerando 60 km/h ~72%, subida, ECU completo/parcial,
+  sem fonte NaN, suavizacao 1 s) alem dos casos V30.
+- Teste: Atualizar -> 31 -> permitir localizacao -> andar com o carro
+  (passageiro olhando, nao o motorista): barra ESFORCO GPS EST. mexe
+  acelerando/subindo e volta no cruzeiro; parado abaixo de 5 km/h vira
+  "-". Se a ECU um dia ler carga/borboleta/RPM, rotulo vira ECU sozinho.
+- Publicar RAIZ da main (Cluster-Universal.apk + Cluster-Universal-31.apk
+  + cluster-version.json + LEIA-ME.txt JUNTOS) + release v31 Latest com
+  os mesmos 4 arquivos (regra V24.7).
